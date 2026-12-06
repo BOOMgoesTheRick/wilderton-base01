@@ -17,6 +17,9 @@ export const POST: APIRoute = async ({ request }) => {
     return json('invalid_body', 400);
   }
 
+  // Honeypot field — only bots fill it. Pretend success, send nothing.
+  if ((body.website ?? '').trim()) return json('sent');
+
   const name    = (body.name    ?? '').trim();
   const org     = (body.org     ?? '').trim();
   const email   = (body.email   ?? '').trim();
@@ -41,13 +44,16 @@ export const POST: APIRoute = async ({ request }) => {
     ? `Wilderton inquiry: ${subject} — ${name}`
     : `Wilderton inquiry from ${name} <${email}>`;
 
+  const esc = (v: string) =>
+    v.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
   const html = [
-    `<p><strong>Name:</strong> ${name}</p>`,
-    org ? `<p><strong>Organization:</strong> ${org}</p>` : '',
-    `<p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>`,
-    subject ? `<p><strong>Subject:</strong> ${subject}</p>` : '',
+    `<p><strong>Name:</strong> ${esc(name)}</p>`,
+    org ? `<p><strong>Organization:</strong> ${esc(org)}</p>` : '',
+    `<p><strong>Email:</strong> <a href="mailto:${esc(email)}">${esc(email)}</a></p>`,
+    subject ? `<p><strong>Subject:</strong> ${esc(subject)}</p>` : '',
     `<hr/>`,
-    `<p>${message.replace(/\n/g, '<br/>')}</p>`,
+    `<p>${esc(message).replace(/\n/g, '<br/>')}</p>`,
   ].join('');
 
   const text = [

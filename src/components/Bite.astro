@@ -1,0 +1,19 @@
+---
+// Torn-paper "shark bite" strip at the top of a section (or inline between the
+// contact section and footer). The image is the full tear from the original
+// artwork (see scripts/make-bite.mjs); the rest of the strip is plain page colour,
+// so the ocean shows through the hole only.
+import { BITE } from './biteProfile';
+
+interface Props {
+  side: 'left' | 'right';
+  inline?: boolean;
+}
+
+const { side, inline = false } = Astro.props;
+---
+
+<div class:list={['bite', side, { inline }]} aria-hidden="true">
+  <div class="bite-fill"></div>
+  <img class="bite-img" src="/img/bite.webp" alt="" width={BITE.width} height={BITE.height} loading="lazy" decoding="async" />
+</div>

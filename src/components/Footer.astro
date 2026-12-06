@@ -1,49 +1,23 @@
 ---
 import type { Translations } from '../i18n/types';
 import type { Locale } from '../i18n/utils';
+import Bite from './Bite.astro';
 
 interface Props {
   t: Translations;
   locale: Locale;
+  /** Path of the equivalent page in the other language */
+  altPath?: string;
 }
 
-const { t, locale } = Astro.props;
+const { t, locale, altPath } = Astro.props;
 const f = t.footer;
+const other = locale === 'en' ? 'fr' : 'en';
 ---
 
-<footer>
-  <div class="wrap foot">
-    <div>
-      <div class="brand">
-        <span class="dot" aria-hidden="true"></span>WILDERTON&nbsp;/&nbsp;{t.nav.brand}
-      </div>
-      <p class="desc">{f.desc}</p>
-    </div>
-    <div>
-      <h4>{f.nav_heading}</h4>
-      <a href="#services">{f.links.services}</a>
-      <a href="#about">{f.links.about}</a>
-      <a href="#why">{t.nav.practice}</a>
-      <a href="#diagnostic">{t.nav.diagnostic}</a>
-      <a href="#contact">{f.links.contact}</a>
-    </div>
-    <div>
-      <h4>{f.lang_heading}</h4>
-      <a href="/en/" style={locale === 'en' ? 'font-weight:500' : 'opacity:.6'}>
-        English{locale === 'en' ? ' — active' : ''}
-      </a>
-      <a href="/fr/" style={locale === 'fr' ? 'font-weight:500' : 'opacity:.6'}>
-        Français{locale === 'fr' ? ' — actif' : ''}
-      </a>
-    </div>
-    <div>
-      <h4>{f.legal_heading}</h4>
-      <a href={locale === 'fr' ? '/fr/confidentialite' : '/en/privacy'}>{f.privacy}</a>
-      <a href="mailto:info@wilderton-advisory.com">info@wilderton-advisory.com</a>
-    </div>
-  </div>
-  <div class="wrap foot-bottom">
-    <span>{f.rights}</span>
-    <span>QC · CAN · v.2026.05</span>
-  </div>
+<Bite side="right" inline />
+<footer class="footer">
+  <span>{f.rights}</span>
+  <a href={altPath ?? `/${other}/`} hreflang={other} lang={other}>{f.other_lang}</a>
+  <a href={locale === 'fr' ? '/fr/confidentialite' : '/en/privacy'}>{f.privacy}</a>
 </footer>

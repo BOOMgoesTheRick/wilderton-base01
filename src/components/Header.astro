@@ -1,90 +1,35 @@
 ---
 import type { Translations } from '../i18n/types';
 import type { Locale } from '../i18n/utils';
-import { getOtherLocale, getOtherLocaleLabel } from '../i18n/utils';
+import Logo from './Logo.astro';
 
 interface Props {
   t: Translations;
   locale: Locale;
+  /** Path of the equivalent page in the other language */
+  altPath?: string;
+  /** Prefix for in-page anchors ('' on the home page, '/en/' elsewhere) */
+  anchorBase?: string;
 }
 
-const { t, locale } = Astro.props;
-const otherLocale = getOtherLocale(locale);
-const otherLabel = getOtherLocaleLabel(locale);
-const otherLocalePath = `/${otherLocale}/`;
+const { t, locale, altPath, anchorBase = '' } = Astro.props;
+const other = locale === 'en' ? 'fr' : 'en';
+const otherHref = altPath ?? `/${other}/`;
+const n = t.nav;
 ---
 
-<header class="nav">
-  <div class="wrap nav-inner">
-    <a href={`/${locale}/`} class="brand">
-      <span class="mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <polygon points="12,2 22,7 22,17 12,22 2,17 2,7"></polygon>
-          <polygon points="12,5 19,8.5 19,15.5 12,19 5,15.5 5,8.5" fill="currentColor" stroke="none"></polygon>
-        </svg>
-      </span>
-      WILDERTON&nbsp;/&nbsp;{t.nav.brand}
-    </a>
-
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="#services">{t.nav.services}</a>
-      <a href="#about">{t.nav.about}</a>
-      <a href="#why">{t.nav.practice}</a>
-      <a href="#diagnostic">{t.nav.diagnostic}</a>
-      <a href="#contact">{t.nav.contact}</a>
-    </nav>
-
-    <div class="nav-right">
-      <a class="lang" href={otherLocalePath} aria-label={`Switch to ${otherLabel}`}>
-        {locale.toUpperCase()}&nbsp;·&nbsp;<span style="opacity:.4">{otherLabel}</span>
-      </a>
-      <div class="theme-toggle" role="group" aria-label="Color theme">
-        <button id="th-lt" aria-pressed="true" title={t.nav.theme_light_label}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
-          </svg>
-          {t.nav.theme_light}
-        </button>
-        <button id="th-dk" aria-pressed="false" title={t.nav.theme_dark_label}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
-          </svg>
-          {t.nav.theme_dark}
-        </button>
-      </div>
-    </div>
-  </div>
-</header>
-
-<script>
-  (function theme() {
-    const root = document.documentElement;
-    const lt = document.getElementById('th-lt') as HTMLButtonElement | null;
-    const dk = document.getElementById('th-dk') as HTMLButtonElement | null;
-    if (!lt || !dk) return;
-
-    function apply(mode: string) {
-      if (mode === 'dark') {
-        root.setAttribute('data-theme', 'dark');
-        lt!.setAttribute('aria-pressed', 'false');
-        dk!.setAttribute('aria-pressed', 'true');
-      } else {
-        root.removeAttribute('data-theme');
-        lt!.setAttribute('aria-pressed', 'true');
-        dk!.setAttribute('aria-pressed', 'false');
-      }
-      try {
-        localStorage.setItem('wilderton-theme', mode);
-        localStorage.setItem('wilderton-theme-exp', String(Date.now() + 5 * 86400 * 1000));
-      } catch (_) {}
-    }
-
-    // Sync button state with theme already applied by the blocking inline script in <head>
-    const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-    apply(current);
-
-    lt.addEventListener('click', () => apply('light'));
-    dk.addEventListener('click', () => apply('dark'));
-  })();
-</script>
+<nav class="nav" aria-label={locale === 'fr' ? 'Navigation principale' : 'Main navigation'}>
+  <a href={`/${locale}/`} class="brand" aria-label={n.home_label}>
+    <Logo />
+    <span>Wilderton</span>
+  </a>
+  <a class="nav-link" href={`${anchorBase}#questions`}>{n.questions}</a>
+  <a class="nav-link" href={`${anchorBase}#services`}>{n.services}</a>
+  <a class="nav-link" href={`${anchorBase}#diagnostic`}>{n.diagnostic}</a>
+  <a class="nav-link cta" href={`${anchorBase}#contact`}>{n.contact}</a>
+  <span class="lang">
+    {locale === 'en'
+      ? <Fragment><span class="cur" aria-current="true">EN</span> / <a href={otherHref} hreflang="fr" lang="fr" title={n.switch_label}>FR</a></Fragment>
+      : <Fragment><a href={otherHref} hreflang="en" lang="en" title={n.switch_label}>EN</a> / <span class="cur" aria-current="true">FR</span></Fragment>}
+  </span>
+</nav>

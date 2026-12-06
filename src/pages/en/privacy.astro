@@ -12,12 +12,14 @@ const t = getTranslations(locale);
   title="Privacy Policy — Wilderton Advisory"
   description="Privacy policy for Wilderton Advisory covering collection, use, and protection of personal information under Law 25 (Act respecting the protection of personal information in the private sector)."
   lang={locale}
+  path="/en/privacy"
+  altPath="/fr/confidentialite"
 >
-  <Header t={t} locale={locale} />
-  <main class="policy-main">
-    <div class="wrap policy-wrap">
+  <Header t={t} locale={locale} altPath="/fr/confidentialite" anchorBase="/en/" />
+  <main class="plain">
+    <div>
       <div class="policy-head">
-        <div class="sec-tag">Legal</div>
+        <div class="policy-eyebrow">Legal</div>
         <h1 class="policy-title">Privacy Policy</h1>
         <p class="policy-meta">Last updated: [DATE TO BE COMPLETED]</p>
       </div>
@@ -118,105 +120,37 @@ const t = getTranslations(locale);
       </div>
     </div>
   </main>
-  <Footer t={t} locale={locale} />
+  <Footer t={t} locale={locale} altPath="/fr/confidentialite" />
 </Layout>
 
 <style>
-  .policy-main {
-    padding-top: 100px;
-    min-height: 100vh;
-  }
-
-  .policy-wrap {
-    padding: 80px 0 120px;
-  }
-
   .policy-head {
-    border-bottom: 1px solid var(--hair-alpha);
-    padding-bottom: 48px;
-    margin-bottom: 64px;
+    border-bottom: 2px solid var(--color-divider);
+    padding-bottom: 40px;
+    margin-bottom: 56px;
   }
-
+  .policy-eyebrow { font-size: 16px; color: var(--color-neutral-700); }
   .policy-title {
-    font-size: clamp(28px, 3.5vw, 48px);
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    margin: 16px 0 12px;
+    font-weight: 800; font-size: 64px; line-height: 1.02; letter-spacing: -0.025em;
+    margin: 12px 0 16px;
   }
-
-  .policy-meta {
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin: 0;
-  }
-
-  .policy-body {
-    max-width: 72ch;
-  }
-
-  .policy-body section {
-    margin-bottom: 52px;
-    border: none;
-    padding: 0;
-  }
-
+  .policy-meta { font-size: 16px; color: var(--color-neutral-700); margin: 0; }
+  .policy-body { max-width: 68ch; }
+  .policy-body section { margin-bottom: 48px; }
   .policy-body h2 {
-    font-size: 15px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin: 0 0 18px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid var(--hair-alpha);
+    font-weight: 800; font-size: 26px; line-height: 1.2; margin: 0 0 16px;
+    padding-top: 20px; border-top: 2px solid var(--color-divider);
   }
-
-  .policy-body p,
-  .policy-body li {
-    font-size: 14px;
-    line-height: 1.85;
-    color: var(--body-text);
-    margin-bottom: 14px;
-  }
-
-  .policy-body ul {
-    padding-left: 0;
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .policy-body li {
-    display: flex;
-    align-items: baseline;
-    gap: 10px;
-    margin: 0;
-  }
-
-  .policy-body li::before {
-    content: "—";
-    color: var(--accent);
-    flex-shrink: 0;
-  }
-
-  .policy-body a {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-
-  .policy-body em {
-    color: var(--muted);
-    font-style: normal;
-    font-size: 12.5px;
-    display: block;
-    margin-top: 4px;
-  }
-
-  .policy-body strong {
-    color: var(--fg);
+  .policy-body p, .policy-body li { font-size: 18px; line-height: 1.65; color: var(--color-neutral-800); margin: 0 0 14px; }
+  .policy-body ul { padding: 0; margin: 0 0 14px; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .policy-body li { position: relative; padding-left: 28px; margin: 0; }
+  .policy-body li::before { content: '—'; color: var(--navy); position: absolute; left: 0; }
+  .policy-body a { color: var(--navy); text-underline-offset: 3px; }
+  .policy-body em { color: var(--color-neutral-700); font-style: normal; font-size: 15px; display: block; margin-top: 4px; }
+  .policy-body strong { color: var(--color-text); }
+  @media (max-width: 899px) {
+    .policy-title { font-size: clamp(36px, 9vw, 48px); }
+    .policy-body h2 { font-size: 21px; }
+    .policy-body p, .policy-body li { font-size: 16px; }
   }
 </style>

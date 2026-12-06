@@ -1,13 +1,7 @@
 export interface ServiceItem {
-  number: string;
   title: string;
   description: string;
   tags: string[];
-}
-
-export interface WhyUsItem {
-  title: string;
-  description: string;
 }
 
 export interface QuestionItem {
@@ -22,120 +16,73 @@ export interface Translations {
   };
   nav: {
     brand: string;
+    home_label: string;
+    questions: string;
     services: string;
-    about: string;
-    practice: string;
-    portfolio: string;
     diagnostic: string;
     contact: string;
-    book: string;
-    theme_light: string;
-    theme_dark: string;
-    theme_light_label: string;
-    theme_dark_label: string;
+    switch_label: string;
   };
   hero: {
-    eyebrow: string;
+    kicker: string;
     headline: string;
-    subheadline: string;
-    cta_primary: string;
-    cta_secondary: string;
-    stat1_value: string;
-    stat1_label: string;
-    stat2_value: string;
-    stat2_label: string;
-    stat3_value: string;
-    stat3_label: string;
-    booking: string;
-  };
-  services: {
-    eyebrow: string;
-    headline: string;
-    subheadline: string;
-    items: ServiceItem[];
-  };
-  about: {
-    eyebrow: string;
-    headline: string;
-    body: string;
-    body2: string;
-    signature: string;
-    card_title: string;
-    stat_projects: string;
-    stat_domains: string;
-    status_label: string;
-    status_value: string;
-    uptime_label: string;
-    response_label: string;
-  };
-  whyus: {
-    eyebrow: string;
-    headline: string;
-    labels: string[];
-    items: WhyUsItem[];
+    headline_accent: string;
+    /** Force the accent part onto its own line */
+    headline_break?: boolean;
+    lede: string;
+    lede_strong: string;
+    based: string;
+    cta: string;
+    stats: { value: string; label: string }[];
   };
   questions: {
-    eyebrow: string;
     headline: string;
+    intro: string;
     items: QuestionItem[];
   };
-  portfolio: {
-    eyebrow: string;
+  advisor: {
+    label: string;
+    paragraphs: string[];
+    name: string;
+    role: string;
+    portrait_alt: string;
+  };
+  services: {
     headline: string;
-    subheadline: string;
-    items: {
-      name: string;
-      url: string;
-      href: string;
-      category: string;
-      description: string;
-      tags: string[];
-    }[];
+    intro: string;
+    items: ServiceItem[];
   };
   diagnostic: {
-    eyebrow: string;
     headline: string;
-    subheadline: string;
-    body1: string;
-    body2: string;
-    list_heading: string;
-    list_items: string[];
+    offer: string;
     price: string;
+    no_obligation: string;
     button: string;
+    prefill: string;
+    deliverables_heading: string;
+    deliverables: string[];
   };
   contact: {
-    eyebrow: string;
     headline: string;
-    subheadline: string;
-    form: {
-      name: string;
-      name_placeholder: string;
-      org: string;
-      org_placeholder: string;
-      email: string;
-      email_placeholder: string;
-      subject: string;
-      subject_placeholder: string;
-      message: string;
-      message_placeholder: string;
-      submit: string;
-      disclaimer: string;
-      sent: string;
-      error: string;
-    };
+    hello: string;
+    from: string;
+    talk_about: string;
+    reach_me: string;
+    name_placeholder: string;
+    org_placeholder: string;
+    topic_placeholder: string;
+    email_placeholder: string;
+    submit: string;
+    sending: string;
+    alt_before: string;
+    alt_after: string;
+    sent: string;
+    error: string;
+    invalid: string;
   };
   footer: {
-    tagline: string;
-    desc: string;
-    nav_heading: string;
-    lang_heading: string;
-    legal_heading: string;
     rights: string;
+    other_lang: string;
     privacy: string;
-    links: {
-      services: string;
-      about: string;
-      contact: string;
-    };
   };
 }

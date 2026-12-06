@@ -4,161 +4,40 @@ export const fr: Translations = {
   meta: {
     title: 'Wilderton Conseil — Conseil Stratégique en TI',
     description:
-      'Conseil stratégique en TI pour la transformation numérique, la cybersécurité, l\'architecture Microsoft 365 et la gouvernance. Plus de 50 projets livrés dans divers secteurs.',
+      'Conseil stratégique en TI pour la transformation numérique, la cybersécurité, l\'intégration de l\'IA et la gouvernance. Plus de 50 projets livrés dans divers secteurs.',
   },
   nav: {
-    brand: 'Conseil',
-    services: 'Services',
-    about: 'À propos',
-    practice: 'Pratique',
-    portfolio: 'Portfolio',
+    brand: 'Wilderton Conseil',
+    home_label: 'Wilderton Conseil — accueil',
+    questions: 'Questions',
+    services: 'Ce que nous faisons',
     diagnostic: 'Diagnostic',
-    contact: 'Contact',
-    book: 'Planifier un appel',
-    theme_light: 'CL',
-    theme_dark: 'SO',
-    theme_light_label: 'Mode clair',
-    theme_dark_label: 'Mode sombre',
+    contact: 'Écrivez-nous',
+    switch_label: 'Read in English',
   },
   hero: {
-    eyebrow: 'Conseil Stratégique en TI',
-    headline: 'Sécurité Microsoft 365 et conformité à la Loi 25 — pour les organisations québécoises.',
-    subheadline:
-      'Un conseiller senior qui parle autant aux dirigeants qu\'aux systèmes. Nous identifions vos risques de sécurité et vos lacunes de conformité, puis nous les corrigeons — sans jargon, sans détour.',
-    cta_primary: 'Explorer les services',
-    cta_secondary: 'Planifier une consultation',
-    stat1_value: '50+',
-    stat1_label: 'Transformations livrées',
-    stat2_value: '10',
-    stat2_label: 'Domaines d\'expertise',
-    stat3_value: '100%',
-    stat3_label: 'Orienté dirigeants',
-    booking: 'Réservation · T3',
-  },
-  services: {
-    eyebrow: 'Services-conseils',
-    headline: 'Dix compétences. Un partenaire stratégique.',
-    subheadline:
-      'Chaque mandat est adapté à la maturité, au profil de risque et aux priorités de votre organisation.',
-    items: [
-      {
-        number: '01',
-        title: 'Stratégie TI & Transformation numérique',
-        description:
-          'Modernisation de la technologie, de la gouvernance et des flux de travail par une transformation numérique structurée. Architecture TI, cybersécurité, conformité et efficacité opérationnelle alignées avec votre vision de direction. Plus de 50 projets livrés.',
-        tags: ['Feuille de route', 'Architecture TI', 'Gouvernance'],
-      },
-      {
-        number: '02',
-        title: 'Architecture & Migration Microsoft 365',
-        description:
-          'Conception, migration et optimisation des environnements M365 : Exchange Online, SharePoint, Teams, OneDrive, Entra ID, Intune et Defender. Structurés, sécurisés et optimisés pour les coûts des organisations professionnelles.',
-        tags: ['Exchange Online', 'SharePoint', 'Entra ID'],
-      },
-      {
-        number: '03',
-        title: 'Cybersécurité & Confiance zéro',
-        description:
-          'Architectures de cybersécurité en couches selon le cadre Zero Trust. Protection de l\'identité, sécurité des postes, filtrage réseau, surveillance et conformité. La sécurité est construite comme un système — pas assemblée de produits.',
-        tags: ['Zero Trust', 'Accès conditionnel', 'EDR'],
-      },
-      {
-        number: '04',
-        title: 'Gestion des postes & Déploiement moderne',
-        description:
-          'Transition de l\'imagerie traditionnelle vers la gestion des appareils en nuage via Intune et Windows Autopilot. Politiques centralisées, conformité, emballage d\'applications et intégration sécurisée pour les travailleurs hybrides.',
-        tags: ['Intune', 'Autopilot', 'MDM'],
-      },
-      {
-        number: '05',
-        title: 'Architecture d\'infrastructure & Réseau',
-        description:
-          'Conception et gestion d\'infrastructures hybrides : Windows Server, Hyper-V, Meraki, FortiGate, architectures VPN et accès distant sécurisé. Axées sur la résilience, le contrôle des coûts et la durabilité à long terme.',
-        tags: ['Hyper-V', 'FortiGate', 'VPN'],
-      },
-      {
-        number: '06',
-        title: 'Gouvernance TI & Conformité',
-        description:
-          'Services-conseils en gouvernance TI, conformité à la Loi 25, réglementations sur la vie privée et surveillance des risques au conseil d\'administration. Nous faisons le pont entre les systèmes techniques et la responsabilité des dirigeants.',
-        tags: ['Loi 25', 'Gestion des risques', 'DLP'],
-      },
-      {
-        number: '07',
-        title: 'Développement SaaS & Applications web sur mesure',
-        description:
-          'Conception et développement de plateformes SaaS, CRM et applications web orientées données. Des architectures multi-locataires aux pipelines d\'ingestion automatisés, en passant par les tableaux de bord administratifs et les vitrines bilingues — conçus pour la performance et la pérennité.',
-        tags: ['Next.js', 'Supabase', 'SaaS'],
-      },
-      {
-        number: '08',
-        title: 'Automatisation des processus & Scripting',
-        description:
-          'Automatisation des tâches TI répétitives avec PowerShell, Microsoft Graph API, scripts Intune et intégrations RMM. L\'automatisation augmente la cohérence de la sécurité, réduit les risques et libère votre équipe pour le travail stratégique.',
-        tags: ['PowerShell', 'Graph API', 'RMM'],
-      },
-      {
-        number: '09',
-        title: 'Architecture courriel & Collaboration',
-        description:
-          'Conception d\'environnements de messagerie et de collaboration sécurisés et structurés. Boîtes partagées, délégations, authentification courriel (SPF/DKIM/DMARC), filtrage des bannières et compatibilité Power Automate.',
-        tags: ['SPF/DKIM/DMARC', 'Boîtes partagées', 'Power Automate'],
-      },
-      {
-        number: '10',
-        title: 'Sauvegarde & Continuité des affaires',
-        description:
-          'Conception stratégique des sauvegardes au-delà des simples copies. Continuité des affaires, résilience aux rançongiciels et vitesse de récupération — sauvegarde M365, déploiements Veeam et plans de reprise testés.',
-        tags: ['Veeam', 'Sauvegarde M365', 'Reprise après sinistre'],
-      },
-    ],
-  },
-  about: {
-    eyebrow: 'À propos de Wilderton',
-    headline: 'Conseiller TI senior.\nPartenaire de direction.\nArchitecte de confiance.',
-    body: 'Wilderton Conseil est né d\'une conviction simple : les organisations méritent une pratique-conseil qui maîtrise autant le langage technique que celui des dirigeants. Avec plus de 50 projets de transformation livrés dans divers secteurs, nous apportons la rigueur de l\'entreprise avec l\'agilité du conseil boutique.',
-    body2:
-      'Chaque mandat commence par l\'écoute — votre stratégie, vos contraintes et votre tolérance au risque. Le résultat est toujours une solution conçue pour votre organisation, non adaptée d\'un gabarit.',
-    signature: 'Wilderton Conseil',
-    card_title: '// Aperçu du cabinet',
-    stat_projects: 'Projets',
-    stat_domains: 'Domaines',
-    status_label: 'STATUT',
-    status_value: '● Disponible · T3',
-    uptime_label: 'DISPONIBILITÉ',
-    response_label: 'RÉPONSE',
-  },
-  whyus: {
-    eyebrow: 'Pourquoi Wilderton',
-    headline: 'Ce qui distingue cette pratique',
-    labels: ['A · Exécutif', 'B · Systémique', 'C · Direct', 'D · Conforme'],
-    items: [
-      {
-        title: 'Fluidité exécutive',
-        description:
-          'Nous communiquons avec les conseils d\'administration, les directeurs financiers et les équipes opérationnelles — pas seulement le personnel TI. Chaque recommandation est ancrée dans le contexte d\'affaires et les réalités financières.',
-      },
-      {
-        title: 'L\'architecture d\'abord',
-        description:
-          'Pas de solutions de fortune. Chaque solution est conçue comme un système — sécurisé, évolutif et durable dès le premier jour. Nous construisons pour l\'organisation que vous devenez, pas seulement celle d\'aujourd\'hui.',
-      },
-      {
-        title: 'Responsabilité boutique',
-        description:
-          'Vous travaillez directement avec le conseiller principal tout au long du mandat — pas une équipe rotative de juniors. La continuité, l\'appropriation et la responsabilité sont non négociables.',
-      },
-      {
-        title: 'Prêt pour la conformité',
-        description:
-          'Expertise approfondie en Loi 25, cadres de cybersécurité et gestion des risques. Votre organisation est toujours prête pour les audits — et votre équipe de direction, toujours informée.',
-      },
+    kicker:
+      'Conseil stratégique en TI pour la transformation numérique, la cybersécurité, l\'intégration de l\'IA et la gouvernance.',
+    headline: 'Le changement est une vague.',
+    headline_accent: 'Prenez-la.',
+    lede: 'Nouvelles menaces, nouvelles règles, nouveaux outils. Nous aidons votre organisation à suivre le mouvement — en repérant les risques de sécurité et les lacunes de conformité, puis en les corrigeant.',
+    lede_strong: 'Sans jargon, sans détour.',
+    based: 'Établi au Québec, Canada · Français et anglais',
+    cta: 'Rejoignez la vague',
+    stats: [
+      { value: '50+', label: 'projets livrés' },
+      { value: '1', label: 'conseiller senior, du début à la fin' },
+      { value: '< 24 h', label: 'pour obtenir une réponse' },
     ],
   },
   questions: {
-    eyebrow: 'Diagnostic',
     headline: 'Les bonnes questions à se poser',
+    intro: 'Avant la technologie, une conversation. Ouvrez une question pour découvrir pourquoi elle compte.',
     items: [
+      {
+        question: 'Adoptons-nous l\'IA de façon réfléchie, ou est-elle déjà utilisée à notre insu?',
+        description: 'Vos employés collent fort probablement déjà des données de clients dans des outils d\'IA que personne n\'a approuvés. La question n\'est pas de savoir s\'il faut adopter l\'IA, mais si cela se fait avec des règles claires, les bons outils et des données qui restent là où elles doivent rester. Bien encadrée, l\'IA apporte un vrai gain de productivité. Laissée au hasard, c\'est un problème de Loi 25 qui attend de faire surface.',
+      },
       {
         question: 'Ai-je la bonne personne pour prendre les décisions techniques?',
         description: 'Trop souvent, des décisions techniques cruciales sont prises par des gens ayant peu ou pas d\'expérience technique. Une mauvaise gouvernance ne fait pas que ralentir les projets. Elle finit par engendrer des failles de sécurité, des dépenses inutiles et des systèmes que plus personne ne peut maintenir.',
@@ -217,79 +96,121 @@ export const fr: Translations = {
       },
     ],
   },
-  portfolio: {
-    eyebrow: 'Réalisations',
-    headline: 'Projets web.',
-    subheadline: 'Une sélection de produits numériques conçus et développés de bout en bout.',
+  advisor: {
+    label: 'Un mot du conseiller',
+    paragraphs: [
+      'Wilderton Conseil est né d\'une conviction simple : les organisations méritent une pratique-conseil qui maîtrise autant le langage technique que celui des dirigeants. Avec plus de 50 projets de transformation livrés dans divers secteurs, nous apportons la rigueur de l\'entreprise avec l\'agilité du conseil boutique.',
+      'Chaque mandat commence par l\'écoute — votre stratégie, vos contraintes et votre tolérance au risque. Le résultat est toujours une solution conçue pour votre organisation, non adaptée d\'un gabarit.',
+      'Vous travaillez directement avec le conseiller principal tout au long du mandat — pas une équipe rotative de juniors. La continuité, l\'appropriation et la responsabilité sont non négociables.',
+    ],
+    name: 'Eric B.',
+    role: 'Wilderton Conseil',
+    portrait_alt: 'Portrait d\'Eric B., conseiller principal chez Wilderton Conseil',
+  },
+  services: {
+    headline: 'Ce que nous faisons',
+    intro:
+      'Chaque mandat est adapté à la maturité, au profil de risque et aux priorités de votre organisation.',
     items: [
       {
-        name: 'DeskAbroad',
-        url: 'deskabroad.co',
-        href: 'https://www.deskabroad.co/',
-        category: 'Répertoire · Voyage',
-        description: 'Répertoire mondial d\'espaces de coworking, coliving et cafés pour les nomades numériques. Pipeline d\'ingestion automatisé qui collecte, score et publie des établissements à grande échelle — complété par des guides éditoriaux.',
-        tags: ['Next.js', 'TypeScript', 'Ingestion automatisée', 'Pipeline de données'],
+        title: 'Stratégie TI & Transformation numérique',
+        description:
+          'Modernisation de la technologie, de la gouvernance et des flux de travail par une transformation numérique structurée. Architecture TI, cybersécurité, conformité et efficacité opérationnelle alignées avec votre vision de direction. Plus de 50 projets livrés.',
+        tags: ['Feuille de route TI, cabinet', 'Architecture post-fusion', 'Présentation risques au CA'],
       },
       {
-        name: 'Skylevels',
-        url: 'skylevels.co',
-        href: 'https://www.skylevels.co/',
-        category: 'Répertoire · Lifestyle',
-        description: 'Répertoire mondial de bars et restaurants sur les toits — plus de 1 880 établissements en 9 langues. Collecte automatisée et architecture SEO complète.',
-        tags: ['Next.js', 'TypeScript', '9 langues', '1 880+ établissements'],
+        title: 'Architecture & Migration Microsoft 365',
+        description:
+          'Conception, migration et optimisation des environnements M365 : Exchange Online, SharePoint, Teams, OneDrive, Entra ID, Intune et Defender. Structurés, sécurisés et optimisés pour les coûts des organisations professionnelles.',
+        tags: ['Migration 200 boîtes courriel', 'Intranet SharePoint, 5 bureaux', 'Déploiement SSO, Entra ID'],
+      },
+      {
+        title: 'Cybersécurité & Confiance zéro',
+        description:
+          'Architectures de cybersécurité en couches selon le cadre Zero Trust. Protection de l\'identité, sécurité des postes, filtrage réseau, surveillance et conformité. La sécurité est construite comme un système — pas assemblée de produits.',
+        tags: ['Déploiement zéro confiance', 'MFA + accès conditionnel', 'EDR sur 150 postes'],
+      },
+      {
+        title: 'Gestion des postes & Déploiement moderne',
+        description:
+          'Transition de l\'imagerie traditionnelle vers la gestion des appareils en nuage via Intune et Windows Autopilot. Politiques centralisées, conformité, emballage d\'applications et intégration sécurisée pour les travailleurs hybrides.',
+        tags: ['Inscription Intune, 80 appareils', 'Autopilot, nouveaux employés', 'MDM, équipes hybrides'],
+      },
+      {
+        title: 'Architecture d\'infrastructure & Réseau',
+        description:
+          'Conception et gestion d\'infrastructures hybrides : Windows Server, Hyper-V, Meraki, FortiGate, architectures VPN et accès distant sécurisé. Axées sur la résilience, le contrôle des coûts et la durabilité à long terme.',
+        tags: ['12 → 3 serveurs consolidés', 'FortiGate, 4 succursales', 'VPN site à site'],
+      },
+      {
+        title: 'Gouvernance TI & Conformité',
+        description:
+          'Services-conseils en gouvernance TI, conformité à la Loi 25, réglementations sur la vie privée et surveillance des risques au conseil d\'administration. Nous faisons le pont entre les systèmes techniques et la responsabilité des dirigeants.',
+        tags: ['Évaluation lacunes Loi 25', 'Analyse d\'impact, nouveau CRM', 'Déploiement politiques DLP'],
+      },
+      {
+        title: 'Développement SaaS & Applications web sur mesure',
+        description:
+          'Conception et développement de plateformes SaaS, CRM et applications web orientées données. Des architectures multi-locataires aux pipelines d\'ingestion automatisés, en passant par les tableaux de bord administratifs et les vitrines bilingues — conçus pour la performance et la pérennité.',
+        tags: ['Plateforme SaaS multi-locataires', 'Pipeline d\'ingestion automatisé', 'Tableau de bord bilingue'],
+      },
+      {
+        title: 'Automatisation des processus & Scripting',
+        description:
+          'Automatisation des tâches TI répétitives avec PowerShell, Microsoft Graph API, scripts Intune et intégrations RMM. L\'automatisation augmente la cohérence de la sécurité, réduit les risques et libère votre équipe pour le travail stratégique.',
+        tags: ['Intégration : 2h → 5min', 'Provisionnement via Graph API', 'Rapports conformité correctifs'],
+      },
+      {
+        title: 'Architecture courriel & Collaboration',
+        description:
+          'Conception d\'environnements de messagerie et de collaboration sécurisés et structurés. Boîtes partagées, délégations, authentification courriel (SPF/DKIM/DMARC), filtrage des bannières et compatibilité Power Automate.',
+        tags: ['DMARC : usurpation bloquée', '30 boîtes partagées restructurées', 'Flux approbation factures'],
+      },
+      {
+        title: 'Sauvegarde & Continuité des affaires',
+        description:
+          'Conception stratégique des sauvegardes au-delà des simples copies. Continuité des affaires, résilience aux rançongiciels et vitesse de récupération — sauvegarde M365, déploiements Veeam et plans de reprise testés.',
+        tags: ['Veeam, RTO testé 4h', 'Sauvegarde M365, zéro perte', 'Exercice reprise rançongiciel'],
       },
     ],
   },
   diagnostic: {
-    eyebrow: 'Commencez ici',
-    headline: 'Le Diagnostic Sécurité Microsoft 365 & Loi 25',
-    subheadline: 'Portée fixe. Prix fixe. Livré en 4 à 6 semaines.',
-    body1: 'La plupart des organisations ne savent pas exactement où se trouvent leurs failles de sécurité ni leur exposition à la Loi 25 — jusqu\'au jour où un incident, un auditeur ou un client pose la question. Le Diagnostic répond à cette question avant que quelqu\'un d\'autre ne la pose.',
-    body2: 'En quelques semaines, nous examinons votre environnement Microsoft 365, votre gestion des identités et des accès, votre capacité réelle de récupération, et votre exposition à la Loi 25. Vous recevez un portrait clair, hiérarchisé par risque, rédigé pour être compris autant par votre direction que par votre équipe TI.',
-    list_heading: 'Vous repartez avec :',
-    list_items: [
-      'Un rapport écrit présentant les constats classés par niveau de risque ;',
-      'Une feuille de route correctrice priorisée sur 30/60/90 jours ;',
-      'Un sommaire d\'une page pour votre direction ;',
-      'Une séance de restitution pour vous expliquer ce qui compte, et pourquoi.',
-    ],
-    price: 'À partir de 4 500 $ CAD. Sans engagement à poursuivre. Le diagnostic vous appartient, que vous fassiez la suite avec nous ou non.',
+    headline: 'Portée fixe. Prix fixe. 4 à 6 semaines.',
+    offer: 'Le Diagnostic Sécurité Microsoft 365 & Loi 25',
+    price: 'À partir de 4 500 $ CAD.',
+    no_obligation:
+      'Sans engagement à poursuivre. Le diagnostic vous appartient, que vous fassiez la suite avec nous ou non.',
     button: 'Réserver un diagnostic',
+    prefill: 'le Diagnostic Sécurité Microsoft 365 & Loi 25',
+    deliverables_heading: 'Vous repartez avec',
+    deliverables: [
+      'Un rapport écrit présentant les constats classés par niveau de risque',
+      'Une feuille de route correctrice priorisée sur 30/60/90 jours',
+      'Un sommaire d\'une page pour votre direction',
+      'Une séance de restitution pour vous expliquer ce qui compte, et pourquoi',
+    ],
   },
   contact: {
-    eyebrow: 'Contactez-nous',
-    headline: 'Commençons la conversation',
-    subheadline:
-      'Que vous planifiiez une transformation, naviguiez un défi de conformité, ou ayez besoin d\'un deuxième avis éclairé — nous sommes là.',
-    form: {
-      name: 'Nom complet',
-      name_placeholder: 'Jean Dupont',
-      org: 'Organisation',
-      org_placeholder: 'Votre entreprise',
-      email: 'Adresse courriel',
-      email_placeholder: 'jean@votreentreprise.com',
-      subject: 'Sujet',
-      subject_placeholder: 'Comment puis-je vous aider?',
-      message: 'Message',
-      message_placeholder: 'Parlez-moi de votre projet ou défi...',
-      submit: 'Envoyer le message',
-      disclaimer: 'Vos informations sont confidentielles et ne seront jamais partagées.',
-      sent: 'Message envoyé avec succès. Je vous contacterai sous peu.',
-      error: 'Une erreur s\'est produite. Veuillez réessayer ou nous écrire à info@wilderton-advisory.com',
-    },
+    headline: 'Écrivez-nous.',
+    hello: 'Bonjour Eric, je m\'appelle',
+    from: 'de',
+    talk_about: 'J\'aimerais parler de',
+    reach_me: 'Vous pouvez me joindre à',
+    name_placeholder: 'votre nom',
+    org_placeholder: 'votre organisation',
+    topic_placeholder: 'une question ci-dessus, ou autre chose',
+    email_placeholder: 'courriel',
+    submit: 'Envoyer',
+    sending: 'Envoi…',
+    alt_before: 'Ou écrivez simplement à',
+    alt_after: 'Nous répondons en moins de 24 heures.',
+    sent: 'Message envoyé. Vous aurez une réponse en moins de 24 heures.',
+    error: 'Une erreur s\'est produite. Veuillez réessayer ou écrire directement à info@wilderton-advisory.com.',
+    invalid: 'Veuillez indiquer votre nom, un sujet et un courriel valide.',
   },
   footer: {
-    tagline: 'Conseil Stratégique en TI',
-    desc: 'Conseil stratégique en TI. Architecture, gouvernance et sécurité pour les dirigeants qui exigent l\'excellence.',
-    nav_heading: 'Navigation',
-    lang_heading: 'Langue',
-    legal_heading: 'Légal',
-    rights: '© 2026 Wilderton Conseil. Tous droits réservés.',
+    rights: '© 2026 Wilderton Conseil · Québec, Canada',
+    other_lang: 'English',
     privacy: 'Politique de confidentialité',
-    links: {
-      services: 'Services',
-      about: 'À propos',
-      contact: 'Contact',
-    },
   },
 };

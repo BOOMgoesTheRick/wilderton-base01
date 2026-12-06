@@ -1,17 +1,25 @@
 ---
 import '../styles/global.css';
+import Ocean from '../components/Ocean.astro';
 
 interface Props {
   title: string;
   description: string;
   lang: string;
+  /** Path of this page, e.g. '/en/privacy' (defaults to the home page) */
+  path?: string;
+  /** Path of the same page in the other language */
+  altPath?: string;
 }
 
-const { title, description, lang } = Astro.props;
+const { title, description, lang, path = `/${lang}/`, altPath } = Astro.props;
 
 const site = 'https://wilderton-advisory.com';
-const canonicalUrl = `${site}/${lang}/`;
+const canonicalUrl = `${site}${path}`;
 const altLang = lang === 'en' ? 'fr' : 'en';
+const altUrl = `${site}${altPath ?? `/${altLang}/`}`;
+const enUrl = lang === 'en' ? canonicalUrl : altUrl;
+const frUrl = lang === 'fr' ? canonicalUrl : altUrl;
 const ogLocale = lang === 'en' ? 'en_CA' : 'fr_CA';
 const ogLocaleAlt = lang === 'en' ? 'fr_CA' : 'en_CA';
 
@@ -22,8 +30,8 @@ const jsonLd = {
   url: site,
   logo: `${site}/favicon.svg`,
   description: lang === 'en'
-    ? 'Strategic IT advisory for digital transformation, cybersecurity, Microsoft 365 architecture, and governance.'
-    : "Conseil stratégique en TI pour la transformation numérique, la cybersécurité, l'architecture Microsoft 365 et la gouvernance.",
+    ? 'Strategic IT advisory for digital transformation, cybersecurity, AI integration, and governance.'
+    : "Conseil stratégique en TI pour la transformation numérique, la cybersécurité, l'intégration de l'IA et la gouvernance.",
   founder: { '@type': 'Person', name: 'Eric B.' },
   areaServed: { '@type': 'Country', name: 'Canada' },
   knowsLanguage: ['en', 'fr'],
@@ -44,15 +52,15 @@ const jsonLd = {
 
     <!-- Canonical & hreflang -->
     <link rel="canonical" href={canonicalUrl} />
-    <link rel="alternate" hreflang="en" href={`${site}/en/`} />
-    <link rel="alternate" hreflang="fr" href={`${site}/fr/`} />
-    <link rel="alternate" hreflang="x-default" href={`${site}/en/`} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="fr" href={frUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&display=swap"
       rel="stylesheet"
     />
 
@@ -87,57 +95,14 @@ const jsonLd = {
       gtag('config', 'G-XQT2RCPC0S');
     </script>
 
-    <!-- Blocking theme init — must run before body renders to prevent FOUC -->
-    <script is:inline>
-      (function () {
-        try {
-          var exp = localStorage.getItem('wilderton-theme-exp');
-          var saved = exp && Date.now() < Number(exp) ? localStorage.getItem('wilderton-theme') : null;
-          var theme = saved || (new Date().getHours() >= 20 || new Date().getHours() < 7 ? 'dark' : 'light');
-          if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-        } catch (e) {}
-      })();
-    </script>
+    <meta name="theme-color" content="#e9ecf3" />
   </head>
   <body>
-    <slot />
-
-    <!-- Fixed status bar -->
-    <div class="statusbar" aria-hidden="true">
-      <div class="lt">
-        <span><span class="blip"></span>System Operational</span>
-        <span>Lat 46.81 · Lon −71.21</span>
-      </div>
-      <div class="rt">
-        <span id="clock">--:--:--</span>
-        <span>UTC−05</span>
+    <Ocean />
+    <div class="page">
+      <div class="sheet">
+        <slot />
       </div>
     </div>
-
-    <!-- Scroll reveal observer -->
-    <script>
-      const io = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add('on');
-              io.unobserve(e.target);
-            }
-          });
-        },
-        { threshold: 0.12 }
-      );
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-    </script>
-
-    <!-- Live clock -->
-    <script>
-      function pad(n: number) { return String(n).padStart(2, '0'); }
-      setInterval(() => {
-        const d = new Date();
-        const cl = document.getElementById('clock');
-        if (cl) cl.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
-      }, 1000);
-    </script>
   </body>
 </html>

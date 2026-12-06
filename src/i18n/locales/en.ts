@@ -4,161 +4,41 @@ export const en: Translations = {
   meta: {
     title: 'Wilderton Advisory — Strategic IT Consulting',
     description:
-      'Strategic IT advisory for digital transformation, cybersecurity, Microsoft 365 architecture, and governance. 50+ projects delivered across industries.',
+      'Strategic IT advisory for digital transformation, cybersecurity, AI integration, and governance. 50+ projects delivered across industries.',
   },
   nav: {
-    brand: 'Advisory',
-    services: 'Services',
-    about: 'About',
-    practice: 'Practice',
-    portfolio: 'Portfolio',
+    brand: 'Wilderton Advisory',
+    home_label: 'Wilderton Advisory — home',
+    questions: 'Questions',
+    services: 'What we do',
     diagnostic: 'Diagnostic',
-    contact: 'Contact',
-    book: 'Book a Call',
-    theme_light: 'LT',
-    theme_dark: 'DK',
-    theme_light_label: 'Light mode',
-    theme_dark_label: 'Dark mode',
+    contact: 'Write to us',
+    switch_label: 'Lire en français',
   },
   hero: {
-    eyebrow: 'Strategic IT Advisory',
-    headline: 'Microsoft 365 security and Law 25 compliance — for Québec organizations.',
-    subheadline:
-      'A senior advisor who speaks to executives as fluently as to systems. We identify your security risks and compliance gaps, then fix them — no jargon, no runaround.',
-    cta_primary: 'Explore Services',
-    cta_secondary: 'Schedule a Consultation',
-    stat1_value: '50+',
-    stat1_label: 'Transformations Delivered',
-    stat2_value: '10',
-    stat2_label: 'Areas of Expertise',
-    stat3_value: '100%',
-    stat3_label: 'Executive-Focused',
-    booking: 'Booking · Q3',
-  },
-  services: {
-    eyebrow: 'Advisory Services',
-    headline: 'Ten Competencies. One Strategic Partner.',
-    subheadline:
-      "Every engagement is tailored to your organization's maturity, risk profile, and executive priorities.",
-    items: [
-      {
-        number: '01',
-        title: 'IT Strategy & Digital Transformation',
-        description:
-          'Modernize technology, governance, and workflows through structured digital transformation. Combining IT architecture, cybersecurity, compliance, and operational efficiency — aligned with your executive vision. 50+ transformation projects delivered.',
-        tags: ['Digital Roadmap', 'IT Architecture', 'Board Governance'],
-      },
-      {
-        number: '02',
-        title: 'Microsoft 365 Architecture & Migration',
-        description:
-          'Design, migration, and optimization of M365 environments including Exchange Online, SharePoint, Teams, OneDrive, Entra ID, Intune, and Defender. Structured, secure, and cost-optimized for professional organizations.',
-        tags: ['Exchange Online', 'SharePoint', 'Entra ID'],
-      },
-      {
-        number: '03',
-        title: 'Cybersecurity & Zero-Trust Implementation',
-        description:
-          'Layered cybersecurity architectures using a Zero-Trust approach. Identity protection, endpoint security, network filtering, monitoring, and compliance. Security is built as a system — not assembled from products.',
-        tags: ['Zero Trust', 'Conditional Access', 'EDR'],
-      },
-      {
-        number: '04',
-        title: 'Endpoint Management & Modern Deployment',
-        description:
-          'Transition from traditional imaging to cloud-based device management via Intune and Windows Autopilot. Centralized policy, compliance enforcement, application packaging, and secure onboarding for hybrid workforces.',
-        tags: ['Intune', 'Autopilot', 'MDM'],
-      },
-      {
-        number: '05',
-        title: 'Infrastructure & Network Architecture',
-        description:
-          'Design and management of hybrid infrastructures: Windows Server, Hyper-V, Meraki, FortiGate, VPN architectures, and secure remote access. Focused on resilience, cost control, and long-term sustainability.',
-        tags: ['Hyper-V', 'FortiGate', 'VPN'],
-      },
-      {
-        number: '06',
-        title: 'IT Governance & Compliance',
-        description:
-          'Advisory for IT governance, Loi 25 compliance, privacy regulations, and board-level risk oversight. We bridge the gap between technical systems and executive accountability — from maturity assessments to DLP strategy.',
-        tags: ['Loi 25', 'Risk Management', 'DLP'],
-      },
-      {
-        number: '07',
-        title: 'Custom SaaS & Web Application Development',
-        description:
-          'Design and development of custom SaaS platforms, CRMs, and data-driven web applications. From multi-tenant architectures and automated ingestion pipelines to admin dashboards and bilingual storefronts — built for scale, performance, and long-term maintainability.',
-        tags: ['Next.js', 'Supabase', 'SaaS'],
-      },
-      {
-        number: '08',
-        title: 'Process Automation & Scripting',
-        description:
-          'Automation of repetitive IT tasks using PowerShell, Microsoft Graph API, Intune scripts, and RMM integrations. Automation increases security consistency, reduces operational risk, and frees your team for strategic work.',
-        tags: ['PowerShell', 'Graph API', 'RMM'],
-      },
-      {
-        number: '09',
-        title: 'Email & Collaboration Architecture',
-        description:
-          'Design of secure, structured email and collaboration environments. Special focus on shared mailboxes, delegate management, email authentication (SPF/DKIM/DMARC), banner filtering, and Power Automate compatibility.',
-        tags: ['SPF/DKIM/DMARC', 'Shared Mailboxes', 'Power Automate'],
-      },
-      {
-        number: '10',
-        title: 'Backup & Business Continuity',
-        description:
-          'Strategic backup design beyond "just backups." Focus on business continuity, ransomware resilience, and recovery speed — Microsoft 365 backup, Veeam implementations, and tested disaster recovery planning.',
-        tags: ['Veeam', 'M365 Backup', 'Disaster Recovery'],
-      },
-    ],
-  },
-  about: {
-    eyebrow: 'About Wilderton',
-    headline: 'Senior IT Advisor.\nExecutive Partner.\nTrusted Architect.',
-    body: 'Wilderton Advisory was built on a simple conviction: organizations deserve an IT advisory practice that speaks both technical and executive language fluently. With over 50 transformation projects delivered across industries, we bring enterprise-grade rigor with boutique agility.',
-    body2:
-      'Every engagement starts with listening — to your strategy, your constraints, and your risk tolerance. The result is always a solution designed for your organization, not adapted from a template.',
-    signature: 'Wilderton Advisory',
-    card_title: '// Practice Snapshot',
-    stat_projects: 'Projects',
-    stat_domains: 'Domains',
-    status_label: 'STATUS',
-    status_value: '● Available · Q3',
-    uptime_label: 'UPTIME',
-    response_label: 'RESPONSE',
-  },
-  whyus: {
-    eyebrow: 'Why Wilderton',
-    headline: 'What Sets This Practice Apart',
-    labels: ['A · Executive', 'B · Systemic', 'C · Direct', 'D · Audit-Ready'],
-    items: [
-      {
-        title: 'Executive Fluency',
-        description:
-          'We communicate with boards, CFOs, and operations leads — not just IT staff. Every recommendation is anchored in business context, financial reality, and strategic direction.',
-      },
-      {
-        title: 'Architecture First',
-        description:
-          'No band-aids. Every solution is designed as a system — secure, scalable, and sustainable from day one. We build for the organization you are becoming, not just the one you are today.',
-      },
-      {
-        title: 'Boutique Accountability',
-        description:
-          'You work directly with the senior advisor throughout the engagement — not a rotating team of juniors. Continuity, ownership, and accountability are non-negotiable.',
-      },
-      {
-        title: 'Compliance Ready',
-        description:
-          'Deep expertise in Loi 25, cybersecurity frameworks, and risk management means your organization is always audit-ready — and your leadership team is always informed.',
-      },
+    kicker:
+      'Strategic IT advisory for digital transformation, cybersecurity, AI integration, and governance.',
+    headline: 'Change is a wave.',
+    headline_accent: 'Ride it.',
+    headline_break: true,
+    lede: 'New threats, new rules, new tools. We help your organization move with them — finding the security risks and compliance gaps, then fixing them.',
+    lede_strong: 'No jargon, no runaround.',
+    based: 'Based in Québec, Canada · English & French',
+    cta: 'Join the wave',
+    stats: [
+      { value: '50+', label: 'projects delivered' },
+      { value: '1', label: 'senior advisor, start to finish' },
+      { value: '< 24h', label: 'to hear back from us' },
     ],
   },
   questions: {
-    eyebrow: 'Diagnostic',
     headline: 'Questions worth asking',
+    intro: 'Before any technology, a conversation. Open any question to read why it matters.',
     items: [
+      {
+        question: 'Are we adopting AI deliberately, or is it already being used without us?',
+        description: 'Your people are most likely already pasting client data into AI tools nobody approved. The question isn\'t whether to adopt AI, but whether it happens with clear rules, the right tools, and data that stays where it should. Done well, it\'s a real productivity gain. Left to chance, it\'s a Loi 25 problem waiting to surface.',
+      },
       {
         question: 'Do I have the right person making technical decisions?',
         description: 'More often than not, critical technical decisions are made by people with little or no technical background. Poor governance here doesn\'t just slow projects down. It compounds into security gaps, wasted spend, and systems no one can maintain.',
@@ -217,79 +97,121 @@ export const en: Translations = {
       },
     ],
   },
-  portfolio: {
-    eyebrow: 'Selected Work',
-    headline: 'Web projects.',
-    subheadline: 'A selection of digital products designed and built end-to-end.',
+  advisor: {
+    label: 'A note from the advisor',
+    paragraphs: [
+      'Wilderton Advisory was built on a simple conviction: organizations deserve an IT advisory practice that speaks both technical and executive language fluently. With over 50 transformation projects delivered across industries, we bring enterprise-grade rigor with boutique agility.',
+      'Every engagement starts with listening — to your strategy, your constraints, and your risk tolerance. The result is always a solution designed for your organization, not adapted from a template.',
+      'You work directly with the senior advisor throughout the engagement — not a rotating team of juniors. Continuity, ownership, and accountability are non-negotiable.',
+    ],
+    name: 'Eric B.',
+    role: 'Wilderton Advisory',
+    portrait_alt: 'Portrait of Eric B., senior advisor at Wilderton Advisory',
+  },
+  services: {
+    headline: 'What we do',
+    intro:
+      "Every engagement is tailored to your organization's maturity, risk profile, and executive priorities.",
     items: [
       {
-        name: 'DeskAbroad',
-        url: 'deskabroad.co',
-        href: 'https://www.deskabroad.co/',
-        category: 'Directory · Travel',
-        description: 'Global coworking, coliving, and café directory for digital nomads. Automated data ingestion pipeline collects, scores, and publishes venues at scale — paired with editorial city guides.',
-        tags: ['Next.js', 'TypeScript', 'Automated Ingestion', 'Data Pipeline'],
+        title: 'IT Strategy & Digital Transformation',
+        description:
+          'Modernize technology, governance, and workflows through structured digital transformation. Combining IT architecture, cybersecurity, compliance, and operational efficiency — aligned with your executive vision. 50+ transformation projects delivered.',
+        tags: ['IT roadmap, law firm', 'Post-merger architecture', 'Board risk briefing'],
       },
       {
-        name: 'Skylevels',
-        url: 'skylevels.co',
-        href: 'https://www.skylevels.co/',
-        category: 'Directory · Lifestyle',
-        description: 'Worldwide rooftop bar and restaurant directory covering 1,880+ venues across 9 languages. Automated venue collection and full SEO architecture.',
-        tags: ['Next.js', 'TypeScript', '9 Languages', '1,880+ Venues'],
+        title: 'Microsoft 365 Architecture & Migration',
+        description:
+          'Design, migration, and optimization of M365 environments including Exchange Online, SharePoint, Teams, OneDrive, Entra ID, Intune, and Defender. Structured, secure, and cost-optimized for professional organizations.',
+        tags: ['200-mailbox migration', 'SharePoint intranet, 5 offices', 'SSO rollout, Entra ID'],
+      },
+      {
+        title: 'Cybersecurity & Zero-Trust Implementation',
+        description:
+          'Layered cybersecurity architectures using a Zero-Trust approach. Identity protection, endpoint security, network filtering, monitoring, and compliance. Security is built as a system — not assembled from products.',
+        tags: ['Zero-trust rollout', 'MFA + Conditional Access', '150-endpoint EDR'],
+      },
+      {
+        title: 'Endpoint Management & Modern Deployment',
+        description:
+          'Transition from traditional imaging to cloud-based device management via Intune and Windows Autopilot. Centralized policy, compliance enforcement, application packaging, and secure onboarding for hybrid workforces.',
+        tags: ['80-device Intune enrollment', 'Autopilot onboarding flow', 'MDM for hybrid fleet'],
+      },
+      {
+        title: 'Infrastructure & Network Architecture',
+        description:
+          'Design and management of hybrid infrastructures: Windows Server, Hyper-V, Meraki, FortiGate, VPN architectures, and secure remote access. Focused on resilience, cost control, and long-term sustainability.',
+        tags: ['12→3 server consolidation', 'FortiGate, 4 branches', 'Site-to-site VPN'],
+      },
+      {
+        title: 'IT Governance & Compliance',
+        description:
+          'Advisory for IT governance, Loi 25 compliance, privacy regulations, and board-level risk oversight. We bridge the gap between technical systems and executive accountability — from maturity assessments to DLP strategy.',
+        tags: ['Loi 25 gap assessment', 'Privacy impact for new CRM', 'DLP policy deployment'],
+      },
+      {
+        title: 'Custom SaaS & Web Application Development',
+        description:
+          'Design and development of custom SaaS platforms, CRMs, and data-driven web applications. From multi-tenant architectures and automated ingestion pipelines to admin dashboards and bilingual storefronts — built for scale, performance, and long-term maintainability.',
+        tags: ['Multi-tenant SaaS platform', 'Automated ingestion pipeline', 'Bilingual admin dashboard'],
+      },
+      {
+        title: 'Process Automation & Scripting',
+        description:
+          'Automation of repetitive IT tasks using PowerShell, Microsoft Graph API, Intune scripts, and RMM integrations. Automation increases security consistency, reduces operational risk, and frees your team for strategic work.',
+        tags: ['Onboarding: 2h → 5min', 'Graph API provisioning', 'Patch compliance reports'],
+      },
+      {
+        title: 'Email & Collaboration Architecture',
+        description:
+          'Design of secure, structured email and collaboration environments. Special focus on shared mailboxes, delegate management, email authentication (SPF/DKIM/DMARC), banner filtering, and Power Automate compatibility.',
+        tags: ['DMARC blocking spoofing', '30 shared mailboxes restructured', 'Invoice approval flow'],
+      },
+      {
+        title: 'Backup & Business Continuity',
+        description:
+          'Strategic backup design beyond "just backups." Focus on business continuity, ransomware resilience, and recovery speed — Microsoft 365 backup, Veeam implementations, and tested disaster recovery planning.',
+        tags: ['Veeam, tested 4h RTO', 'M365 backup, zero data loss', 'Ransomware recovery drill'],
       },
     ],
   },
   diagnostic: {
-    eyebrow: 'Start here',
-    headline: 'The Microsoft 365 Security & Law 25 Diagnostic',
-    subheadline: 'Fixed scope. Fixed price. Delivered in 4 to 6 weeks.',
-    body1: 'Most organizations don\'t know exactly where their security gaps are, or how exposed they are under Law 25 — until an incident, an auditor, or a client asks. The Diagnostic answers that question before someone else does.',
-    body2: 'Over a few weeks, we review your Microsoft 365 environment, your identity and access, your real recovery capability, and your Law 25 exposure. You get a clear, risk-ranked picture, written to be understood by your leadership and your IT team alike.',
-    list_heading: 'You walk away with:',
-    list_items: [
-      'A written report with findings ranked by risk level;',
-      'A prioritized 30/60/90-day remediation roadmap;',
-      'A one-page summary for your leadership;',
-      'A readout session to walk you through what matters, and why.',
-    ],
-    price: 'From $4,500 CAD. No obligation to continue. The diagnostic is yours, whether you do the remediation with us or not.',
+    headline: 'Fixed scope. Fixed price. 4 to 6 weeks.',
+    offer: 'The Microsoft 365 Security & Law 25 Diagnostic',
+    price: 'From $4,500 CAD.',
+    no_obligation:
+      'No obligation to continue. The diagnostic is yours, whether you do the remediation with us or not.',
     button: 'Book a diagnostic',
+    prefill: 'the Microsoft 365 Security & Law 25 Diagnostic',
+    deliverables_heading: 'You walk away with',
+    deliverables: [
+      'A written report with findings ranked by risk level',
+      'A prioritized 30/60/90-day remediation roadmap',
+      'A one-page summary for your leadership',
+      'A readout session to walk you through what matters, and why',
+    ],
   },
   contact: {
-    eyebrow: 'Get in Touch',
-    headline: 'Start the Conversation',
-    subheadline:
-      'Whether you are planning a transformation, navigating a compliance challenge, or simply need a seasoned second opinion — we are here.',
-    form: {
-      name: 'Full Name',
-      name_placeholder: 'Jean Dupont',
-      org: 'Organization',
-      org_placeholder: 'Your Company',
-      email: 'Email Address',
-      email_placeholder: 'jean@yourcompany.com',
-      subject: 'Subject',
-      subject_placeholder: 'How can I help you?',
-      message: 'Message',
-      message_placeholder: 'Tell me about your project or challenge...',
-      submit: 'Send Message',
-      disclaimer: 'Your information is confidential and will never be shared.',
-      sent: 'Message sent successfully. We will be in touch shortly.',
-      error: 'Something went wrong. Please try again or email directly at info@wilderton-advisory.com',
-    },
+    headline: 'Write to us.',
+    hello: 'Hello Eric, my name is',
+    from: 'from',
+    talk_about: "I'd like to talk about",
+    reach_me: 'Reach me at',
+    name_placeholder: 'your name',
+    org_placeholder: 'your organization',
+    topic_placeholder: 'a question above, or anything else',
+    email_placeholder: 'email',
+    submit: 'Send',
+    sending: 'Sending…',
+    alt_before: 'Or simply email',
+    alt_after: 'We reply within 24 hours.',
+    sent: 'Message sent. You will hear back within 24 hours.',
+    error: 'Something went wrong. Please try again, or email info@wilderton-advisory.com directly.',
+    invalid: 'Please fill in your name, a topic, and a valid email.',
   },
   footer: {
-    tagline: 'Strategic IT Advisory',
-    desc: 'Strategic IT Advisory. Architecture, governance, and security for executives who demand excellence.',
-    nav_heading: 'Navigation',
-    lang_heading: 'Language',
-    legal_heading: 'Legal',
-    rights: '© 2026 Wilderton Advisory. All rights reserved.',
+    rights: '© 2026 Wilderton Advisory · Québec, Canada',
+    other_lang: 'Français',
     privacy: 'Privacy Policy',
-    links: {
-      services: 'Services',
-      about: 'About',
-      contact: 'Contact',
-    },
   },
 };

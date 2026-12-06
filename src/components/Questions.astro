@@ -1,5 +1,6 @@
 ---
 import type { Translations } from '../i18n/types';
+import Bite from './Bite.astro';
 
 interface Props {
   t: Translations;
@@ -7,55 +8,38 @@ interface Props {
 
 const { t } = Astro.props;
 const q = t.questions;
+const pad = (i: number) => String(i + 1).padStart(2, '0');
 ---
 
-<section class="sec" id="questions">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-tag">{q.eyebrow}</div>
-      <div>
-        <h2 class="sec-title">{q.headline}</h2>
-      </div>
-    </div>
+<section id="questions" class="questions bitten">
+  <Bite side="left" />
+  <div class="sec-head">
+    <h2 class="h-sec">{q.headline}</h2>
+    <p class="sec-intro">{q.intro}</p>
+  </div>
 
-    <div>
-      {q.items.map((item, i) => (
-        <article
-          class="q-item reveal"
-          data-open="false"
-          role="button"
-          tabindex="0"
-          aria-expanded="false"
-        >
-          <div class="q-num">{String(i + 1).padStart(2, '0')} /</div>
-          <div class="q-body">
-            <h3 class="q-question">{item.question}</h3>
-            <p class="q-desc">{item.description}</p>
-          </div>
-        </article>
-      ))}
-    </div>
+  <div class="q-list">
+    {q.items.map((item, i) => (
+      <details class="q" name="questions" open={i === 0}>
+        <summary>
+          <span class="num">{pad(i)}</span>
+          <span class="qt">{item.question}</span>
+          <span class="sign" aria-hidden="true"></span>
+        </summary>
+        <p>{item.description}</p>
+      </details>
+    ))}
   </div>
 </section>
 
 <script>
-  document.querySelectorAll('.q-item').forEach((card) => {
-    function toggle() {
-      const isOpen = card.getAttribute('data-open') === 'true';
-      document.querySelectorAll('.q-item').forEach((c) => {
-        c.setAttribute('data-open', 'false');
-        c.setAttribute('aria-expanded', 'false');
-      });
-      const next = isOpen ? 'false' : 'true';
-      card.setAttribute('data-open', next);
-      card.setAttribute('aria-expanded', next);
-    }
-    card.addEventListener('click', toggle);
-    card.addEventListener('keydown', (e) => {
-      if ((e as KeyboardEvent).key === 'Enter' || (e as KeyboardEvent).key === ' ') {
-        e.preventDefault();
-        toggle();
-      }
-    });
-  });
+  // Browsers without exclusive <details name> support: keep one open at a time.
+  if (!('name' in HTMLDetailsElement.prototype)) {
+    const items = document.querySelectorAll<HTMLDetailsElement>('details.q');
+    items.forEach((d) =>
+      d.addEventListener('toggle', () => {
+        if (d.open) items.forEach((o) => { if (o !== d) o.open = false; });
+      })
+    );
+  }
 </script>

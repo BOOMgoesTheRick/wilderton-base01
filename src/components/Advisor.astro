@@ -1,0 +1,65 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import type { Translations } from '../i18n/types';
+import Bite from './Bite.astro';
+import { BITE } from './biteProfile';
+
+interface Props {
+  t: Translations;
+}
+
+const { t } = Astro.props;
+const a = t.advisor;
+
+// Drop the real portrait at public/img/eric-b.jpg and it is picked up at build time.
+const PORTRAIT = '/img/eric-b.jpg';
+const hasPortrait = fs.existsSync(path.join(process.cwd(), 'public', PORTRAIT));
+
+// The right-hand bite cuts into the letter column. A float shaped like the tear
+// makes the text wrap around it. Keep these in sync with global.css (desktop).
+const BITE_H = 380;        // --bite-h
+const SECTION_TOP = 48;    // .advisor padding-top
+const SECTION_RIGHT = 80;  // .advisor padding-right
+const GAP = 28;            // breathing room between text and the torn edge
+
+const scale = BITE_H / BITE.height;
+const samples = BITE.depth.map((d, i) => ({
+  y: i * BITE.step * scale - SECTION_TOP,
+  intrude: Math.max(0, d * BITE.width * scale + GAP - SECTION_RIGHT),
+}));
+// Anything above the letter's top edge still matters for its first line
+const topIntrude = Math.max(0, ...samples.filter((s) => s.y <= 0).map((s) => s.intrude));
+const rows = [{ y: 0, intrude: topIntrude }, ...samples.filter((s) => s.y > 0)];
+const lastHit = rows.findLastIndex((r) => r.intrude > 0);
+const shapeRows = rows.slice(0, lastHit + 2);
+const floatW = Math.ceil(Math.max(...shapeRows.map((r) => r.intrude)));
+const floatH = Math.ceil(shapeRows[shapeRows.length - 1].y);
+// Step shape: each band takes the larger intrusion of its two ends, so no line clips the edge
+const pts: string[] = [`${floatW}px 0`];
+for (let i = 0; i < shapeRows.length - 1; i++) {
+  const w = Math.max(shapeRows[i].intrude, shapeRows[i + 1].intrude);
+  pts.push(`${(floatW - w).toFixed(1)}px ${shapeRows[i].y.toFixed(1)}px`);
+  pts.push(`${(floatW - w).toFixed(1)}px ${shapeRows[i + 1].y.toFixed(1)}px`);
+}
+pts.push(`${floatW}px ${floatH}px`);
+const floatStyle = `width:${floatW}px;height:${floatH}px;shape-outside:polygon(${pts.join(',')})`;
+---
+
+<section class="advisor bitten" id="advisor">
+  <Bite side="right" />
+  <div class="portrait">
+    {hasPortrait
+      ? <img src={PORTRAIT} alt={a.portrait_alt} width="600" height="800" loading="lazy" decoding="async" />
+      : <div class="portrait-ph" aria-hidden="true">EB</div>}
+  </div>
+  <div class="letter">
+    <div class="bite-wrap" aria-hidden="true" style={floatStyle}></div>
+    <span class="label">{a.label}</span>
+    {a.paragraphs.map((p) => <p>{p}</p>)}
+    <div class="sig">
+      <b>{a.name}</b>
+      <span class="role">{a.role}</span>
+    </div>
+  </div>
+</section>

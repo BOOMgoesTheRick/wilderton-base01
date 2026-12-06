@@ -1,0 +1,13 @@
+---
+// School of three faceted fish — the Wilderton mark.
+interface Props { width?: number; height?: number }
+const { width = 68, height = 40 } = Astro.props;
+---
+
+<svg width={width} height={height} viewBox="0 0 44 26" aria-hidden="true">
+  <g transform="translate(6 1) scale(1 0.9)">
+    <path d="M2 4 L12 -1 L22 4 L12 9 Z M22 4 L30 -1 L30 9 Z" fill="oklch(0.42 0.1 255)"></path>
+    <path d="M12 13 L22 8 L32 13 L22 18 Z M32 13 L40 8 L40 18 Z" fill="oklch(0.66 0.07 248)"></path>
+    <path d="M2 22 L12 17 L22 22 L12 27 Z M22 22 L30 17 L30 27 Z" fill="oklch(0.42 0.1 255)"></path>
+  </g>
+</svg>

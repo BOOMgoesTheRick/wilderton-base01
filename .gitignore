@@ -26,3 +26,6 @@ pnpm-debug.log*
 # Astro
 .astro/
 scripts/fonts/
+
+# Vercel local build output
+.vercel/

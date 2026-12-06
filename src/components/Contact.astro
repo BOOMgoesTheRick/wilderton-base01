@@ -1,104 +1,80 @@
 ---
 import type { Translations } from '../i18n/types';
-import type { Locale } from '../i18n/utils';
 
 interface Props {
   t: Translations;
-  locale?: Locale;
 }
 
 const { t } = Astro.props;
 const c = t.contact;
-const f = c.form;
 ---
 
-<section class="sec" id="contact" style="border-bottom:0">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <div class="sec-tag">{c.eyebrow}</div>
-      <div>
-        <h2 class="sec-title">{c.headline}</h2>
-        <p class="sec-sub">{c.subheadline}</p>
-      </div>
+<section id="contact" class="contact">
+  <h2>{c.headline}</h2>
+
+  <form id="contact-form" novalidate>
+    <div class="mad-lib">
+      <span>{c.hello}</span>
+      <input id="f-name" name="name" class="w-name" type="text" required autocomplete="name"
+        placeholder={c.name_placeholder} aria-label={c.name_placeholder} />
+      <span>{c.from}</span>
+      <input id="f-org" name="org" class="w-org" type="text" autocomplete="organization"
+        placeholder={c.org_placeholder} aria-label={c.org_placeholder} /><span>.</span>
+      <span>{c.talk_about}</span>
+      <input id="f-topic" name="subject" class="w-topic" type="text" required
+        placeholder={c.topic_placeholder} aria-label={c.topic_placeholder} /><span>.</span>
+      <span>{c.reach_me}</span>
+      <input id="f-email" name="email" class="w-email" type="email" required autocomplete="email"
+        placeholder={c.email_placeholder} aria-label={c.email_placeholder} /><span>.</span>
     </div>
 
-    <div class="contact-grid">
-      <div class="contact-info reveal">
-        <div class="contact-item">
-          <div class="lab">Email</div>
-          <div class="val"><a href="mailto:info@wilderton-advisory.com">info@wilderton-advisory.com</a></div>
-        </div>
-        <div class="contact-item">
-          <div class="lab">Location</div>
-          <div class="val">Québec, Canada</div>
-        </div>
-        <div class="contact-item">
-          <div class="lab">Response Window</div>
-          <div class="val">Within 24 hours</div>
-        </div>
-        <div class="contact-item">
-          <div class="lab">Confidentiality</div>
-          <div class="val" style="font-size:13px;color:var(--body-text-2);letter-spacing:0">
-            {f.disclaimer}
-          </div>
-        </div>
-      </div>
-
-      <form class="reveal" id="contact-form">
-        <div class="field">
-          <label for="f-name">{f.name}</label>
-          <input id="f-name" name="name" type="text" required autocomplete="name" />
-        </div>
-        <div class="field">
-          <label for="f-org">{f.org}</label>
-          <input id="f-org" name="org" type="text" autocomplete="organization" />
-        </div>
-        <div class="field">
-          <label for="f-email">{f.email}</label>
-          <input id="f-email" name="email" type="email" required autocomplete="email" />
-        </div>
-        <div class="field">
-          <label for="f-subject">{f.subject}</label>
-          <input id="f-subject" name="subject" type="text" />
-        </div>
-        <div class="field row-wide">
-          <label for="f-msg">{f.message}</label>
-          <textarea id="f-msg" name="message" required></textarea>
-        </div>
-        <div class="send-row">
-          <span class="note">Encrypted in transit · Stored 30 days max.</span>
-          <button class="btn" type="submit" id="contact-submit">
-            {f.submit} <span class="arr">→</span>
-          </button>
-        </div>
-        <div id="contact-sent" style="display:none;grid-column:span 2;border:1px solid var(--fg);padding:14px;align-items:center;gap:10px;font-size:13px">
-          <span style="display:inline-block;width:8px;height:8px;background:var(--accent);border-radius:50%"></span>
-          {f.sent}
-        </div>
-        <div id="contact-error" style="display:none;grid-column:span 2;border:1px solid #c0392b;padding:14px;font-size:13px;color:#c0392b">
-          {f.error}
-        </div>
-      </form>
+    <!-- Honeypot: humans never see or fill this -->
+    <div class="hp" aria-hidden="true">
+      <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
     </div>
-  </div>
+
+    <div class="send-row" style="margin-top:48px">
+      <button class="btn btn-primary" type="submit" id="contact-submit">{c.submit} →</button>
+      <span class="alt">
+        {c.alt_before} <a href="mailto:info@wilderton-advisory.com">info@wilderton-advisory.com</a>. {c.alt_after}
+      </span>
+    </div>
+    <p class="form-status" id="contact-status" role="status" aria-live="polite"></p>
+  </form>
 </section>
 
-<script define:vars={{ submitLabel: f.submit }}>
+<script define:vars={{ labels: { submit: c.submit, sending: c.sending, sent: c.sent, error: c.error, invalid: c.invalid, hello: c.hello, from: c.from, talk: c.talk_about, reach: c.reach_me } }}>
   const form = document.getElementById('contact-form');
-  const btn  = document.getElementById('contact-submit');
-  const sent = document.getElementById('contact-sent');
-  const err  = document.getElementById('contact-error');
+  const btn = document.getElementById('contact-submit');
+  const status = document.getElementById('contact-status');
+
+  const setStatus = (msg, kind) => {
+    status.textContent = msg;
+    status.className = 'form-status' + (kind ? ' ' + kind : '');
+  };
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!btn) return;
-
-    btn.disabled = true;
-    btn.textContent = 'Sending…';
-    if (sent) sent.style.display = 'none';
-    if (err)  err.style.display  = 'none';
+    const fields = ['f-name', 'f-topic', 'f-email'].map((id) => document.getElementById(id));
+    let ok = true;
+    fields.forEach((el) => {
+      const valid = el.value.trim() !== '' && el.checkValidity();
+      el.setAttribute('aria-invalid', valid ? 'false' : 'true');
+      if (!valid) ok = false;
+    });
+    if (!ok) {
+      setStatus(labels.invalid, 'err');
+      fields.find((el) => el.getAttribute('aria-invalid') === 'true')?.focus();
+      return;
+    }
 
     const data = Object.fromEntries(new FormData(form));
+    const orgPart = data.org ? ` ${labels.from} ${data.org}` : '';
+    data.message = `${labels.hello} ${data.name}${orgPart}. ${labels.talk} ${data.subject}. ${labels.reach} ${data.email}.`;
+
+    btn.disabled = true;
+    btn.textContent = labels.sending;
+    setStatus('', '');
 
     try {
       const res = await fetch('/api/contact', {
@@ -106,18 +82,18 @@ const f = c.form;
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
-
       if (res.ok) {
-        if (sent) sent.style.display = 'flex';
+        setStatus(labels.sent, 'ok');
         form.reset();
+        fields.forEach((el) => el.removeAttribute('aria-invalid'));
       } else {
-        if (err) err.style.display = 'block';
+        setStatus(labels.error, 'err');
       }
     } catch {
-      if (err) err.style.display = 'block';
+      setStatus(labels.error, 'err');
     } finally {
       btn.disabled = false;
-      btn.innerHTML = `${submitLabel} <span class="arr">→</span>`;
+      btn.textContent = `${labels.submit} →`;
     }
   });
 </script>
