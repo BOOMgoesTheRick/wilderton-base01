@@ -1,7 +1,6 @@
 ---
 import type { Translations } from '../i18n/types';
 import type { Locale } from '../i18n/utils';
-import Bite from './Bite.astro';
 
 interface Props {
   t: Translations;
@@ -15,7 +14,6 @@ const f = t.footer;
 const other = locale === 'en' ? 'fr' : 'en';
 ---
 
-<Bite side="right" inline />
 <footer class="footer">
   <span>{f.rights}</span>
   <a href={altPath ?? `/${other}/`} hreflang={other} lang={other}>{f.other_lang}</a>

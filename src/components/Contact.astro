@@ -1,5 +1,6 @@
 ---
 import type { Translations } from '../i18n/types';
+import Bite from './Bite.astro';
 
 interface Props {
   t: Translations;
@@ -9,7 +10,8 @@ const { t } = Astro.props;
 const c = t.contact;
 ---
 
-<section id="contact" class="contact">
+<section id="contact" class="contact bitten">
+  <Bite side="right" />
   <h2>{c.headline}</h2>
 
   <form id="contact-form" novalidate>
@@ -19,13 +21,13 @@ const c = t.contact;
         placeholder={c.name_placeholder} aria-label={c.name_placeholder} />
       <span>{c.from}</span>
       <input id="f-org" name="org" class="w-org" type="text" autocomplete="organization"
-        placeholder={c.org_placeholder} aria-label={c.org_placeholder} /><span>.</span>
+        placeholder={c.org_placeholder} aria-label={c.org_placeholder} /><span class="punct">.</span>
       <span>{c.talk_about}</span>
       <input id="f-topic" name="subject" class="w-topic" type="text" required
-        placeholder={c.topic_placeholder} aria-label={c.topic_placeholder} /><span>.</span>
+        placeholder={c.topic_placeholder} aria-label={c.topic_placeholder} /><span class="punct">.</span>
       <span>{c.reach_me}</span>
       <input id="f-email" name="email" class="w-email" type="email" required autocomplete="email"
-        placeholder={c.email_placeholder} aria-label={c.email_placeholder} /><span>.</span>
+        placeholder={c.email_placeholder} aria-label={c.email_placeholder} /><span class="punct">.</span>
     </div>
 
     <!-- Honeypot: humans never see or fill this -->
@@ -33,7 +35,7 @@ const c = t.contact;
       <label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
     </div>
 
-    <div class="send-row" style="margin-top:48px">
+    <div class="send-row" style="margin-top:32px">
       <button class="btn btn-primary" type="submit" id="contact-submit">{c.submit} →</button>
       <span class="alt">
         {c.alt_before} <a href="mailto:info@wilderton-advisory.com">info@wilderton-advisory.com</a>. {c.alt_after}
