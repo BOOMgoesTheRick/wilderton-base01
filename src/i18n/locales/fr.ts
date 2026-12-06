@@ -113,6 +113,12 @@ export const fr: Translations = {
       'Chaque mandat est adapté à la maturité, au profil de risque et aux priorités de votre organisation.',
     items: [
       {
+        title: 'Intégration & Gouvernance de l\'IA',
+        description:
+          'Adoption concrète de l\'IA dans votre organisation — Microsoft 365 Copilot, assistants IA d\'entreprise et outils sur mesure branchés sur vos propres données. Politiques d\'utilisation, protection des données et garde-fous Loi 25 d\'abord, pour que les gains de productivité n\'ouvrent pas de nouveaux risques.',
+        tags: ['Microsoft 365 Copilot', 'Politique d\'utilisation de l\'IA', 'Assistants sur données privées'],
+      },
+      {
         title: 'Stratégie TI & Transformation numérique',
         description:
           'Modernisation de la technologie, de la gouvernance et des flux de travail par une transformation numérique structurée. Architecture TI, cybersécurité, conformité et efficacité opérationnelle alignées avec votre vision de direction. Plus de 50 projets livrés.',
@@ -123,6 +129,12 @@ export const fr: Translations = {
         description:
           'Conception, migration et optimisation des environnements M365 : Exchange Online, SharePoint, Teams, OneDrive, Entra ID, Intune et Defender. Structurés, sécurisés et optimisés pour les coûts des organisations professionnelles.',
         tags: ['Migration 200 boîtes courriel', 'Intranet SharePoint, 5 bureaux', 'Déploiement SSO, Entra ID'],
+      },
+      {
+        title: 'Intégrations SaaS avec Microsoft 365',
+        description:
+          'Connexion de Microsoft 365 aux plateformes SaaS sur lesquelles vos équipes s\'appuient déjà — CRM, comptabilité, RH et outils métier. Authentification unique et provisionnement des utilisateurs via Entra ID, échanges de données par Microsoft Graph, Power Automate et API, avec des accès et des permissions gérés à un seul endroit.',
+        tags: ['SSO et provisionnement, Entra ID', 'Microsoft Graph et API', 'Flux Power Automate'],
       },
       {
         title: 'Cybersécurité & Confiance zéro',

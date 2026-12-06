@@ -114,6 +114,12 @@ export const en: Translations = {
       "Every engagement is tailored to your organization's maturity, risk profile, and executive priorities.",
     items: [
       {
+        title: 'AI Integration & Governance',
+        description:
+          'Practical adoption of AI across your organization — Microsoft 365 Copilot, enterprise AI assistants, and custom tools connected to your own data. Usage policies, data protection, and Loi 25 safeguards come first, so productivity gains don\'t open new risks.',
+        tags: ['Microsoft 365 Copilot', 'AI usage policy', 'Assistants on private data'],
+      },
+      {
         title: 'IT Strategy & Digital Transformation',
         description:
           'Modernize technology, governance, and workflows through structured digital transformation. Combining IT architecture, cybersecurity, compliance, and operational efficiency — aligned with your executive vision. 50+ transformation projects delivered.',
@@ -124,6 +130,12 @@ export const en: Translations = {
         description:
           'Design, migration, and optimization of M365 environments including Exchange Online, SharePoint, Teams, OneDrive, Entra ID, Intune, and Defender. Structured, secure, and cost-optimized for professional organizations.',
         tags: ['200-mailbox migration', 'SharePoint intranet, 5 offices', 'SSO rollout, Entra ID'],
+      },
+      {
+        title: 'SaaS Integrations with Microsoft 365',
+        description:
+          'Connecting Microsoft 365 to the SaaS platforms your teams already rely on — CRM, accounting, HR, and line-of-business tools. Single sign-on and user provisioning through Entra ID, data flowing through Microsoft Graph, Power Automate, and APIs, with access and permissions governed from one place.',
+        tags: ['SSO & provisioning, Entra ID', 'Microsoft Graph & APIs', 'Power Automate workflows'],
       },
       {
         title: 'Cybersecurity & Zero-Trust Implementation',
