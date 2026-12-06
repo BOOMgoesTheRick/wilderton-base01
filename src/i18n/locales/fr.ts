@@ -22,7 +22,7 @@ export const fr: Translations = {
     headline_accent: 'Prenez-la.',
     lede: 'Nouvelles menaces, nouvelles règles, nouveaux outils. Nous aidons votre organisation à suivre le mouvement — en repérant les risques de sécurité et les lacunes de conformité, puis en les corrigeant.',
     lede_strong: 'Sans jargon, sans détour.',
-    based: 'Établi au Québec, Canada · Français et anglais',
+    based: 'Établi au Québec, Canada',
     cta: 'Rejoignez la vague',
     stats: [
       { value: '50+', label: 'projets livrés' },

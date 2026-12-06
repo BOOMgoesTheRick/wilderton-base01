@@ -23,7 +23,7 @@ export const en: Translations = {
     headline_break: true,
     lede: 'New threats, new rules, new tools. We help your organization move with them — finding the security risks and compliance gaps, then fixing them.',
     lede_strong: 'No jargon, no runaround.',
-    based: 'Based in Québec, Canada · English & French',
+    based: 'Based in Québec, Canada',
     cta: 'Join the wave',
     stats: [
       { value: '50+', label: 'projects delivered' },
