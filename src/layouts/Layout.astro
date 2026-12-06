@@ -47,7 +47,10 @@ const jsonLd = {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- ?v= forces browsers to drop the cached old icon; bump it when the icon changes -->
+    <link rel="icon" href="/favicon.ico?v=5" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=5" />
     <title>{title}</title>
 
     <!-- Canonical & hreflang -->
