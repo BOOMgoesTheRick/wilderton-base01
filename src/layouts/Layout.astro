@@ -22,6 +22,11 @@ const enUrl = lang === 'en' ? canonicalUrl : altUrl;
 const frUrl = lang === 'fr' ? canonicalUrl : altUrl;
 const ogLocale = lang === 'en' ? 'en_CA' : 'fr_CA';
 const ogLocaleAlt = lang === 'en' ? 'fr_CA' : 'en_CA';
+// Link-preview image per language (built by scripts/make-og.mjs)
+const ogImage = `https://www.wilderton-advisory.com/og-${lang === 'fr' ? 'fr' : 'en'}.png`;
+const ogAlt = lang === 'fr'
+  ? 'Wilderton Conseil — Le changement est une vague. Prenez-la.'
+  : 'Wilderton Advisory — Change is a wave. Ride it.';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -75,16 +80,16 @@ const jsonLd = {
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:locale:alternate" content={ogLocaleAlt} />
     <meta property="og:site_name" content="Wilderton Advisory" />
-    <meta property="og:image" content={`${site}/og.png`} />
+    <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Wilderton Advisory — Strategic IT Advisory" />
+    <meta property="og:image:alt" content={ogAlt} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${site}/og.png`} />
+    <meta name="twitter:image" content={ogImage} />
 
     <!-- JSON-LD -->
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
